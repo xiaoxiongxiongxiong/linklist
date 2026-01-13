@@ -17,6 +17,17 @@ set(SLIST_ORDER_SRC "order_test.c")
 add_executable(slist_order_test ${SLIST_ORDER_SRC})
 target_link_libraries(slist_order_test list_order)
 
+# 删除
+set(SLIST_DELETE_SRC "delete_test.c")
+add_executable(slist_delete_test ${SLIST_DELETE_SRC})
+target_link_libraries(slist_delete_test list_delete)
+
+# 查找
+set(SLIST_SEARCH_SRC "search_test.c")
+add_executable(slist_search_test ${SLIST_SEARCH_SRC})
+target_link_libraries(slist_search_test list_search)
+
+
 # 定义安装路径
 install(TARGETS slist_calc_test DESTINATION bin)
 install(TARGETS slist_order_test DESTINATION bin)

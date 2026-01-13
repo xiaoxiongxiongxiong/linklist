@@ -29,6 +29,24 @@ add_library(
 	${LIST_COMMON}
 )
 
+# 删除
+file (GLOB DELETE_SRC delete/*.c)
+set (LIST_DELETE_SRC ${DELETE_SRC})
+add_library(
+    list_delete SHARED 
+	${LIST_DELETE_SRC}
+	${LIST_COMMON}
+)
+
+# 查找
+file (GLOB SEARCH_SRC search/*.c)
+set (LIST_SEARCH_SRC ${SEARCH_SRC})
+add_library(
+    list_search SHARED 
+	${LIST_SEARCH_SRC}
+	${LIST_COMMON}
+)
+
 # install
 file (GLOB OS_HEADERS ../include/*.h)
 set (OS_HEADER_FILES ${OS_HEADERS})
@@ -40,6 +58,16 @@ install(TARGETS list_calc
         RUNTIME DESTINATION bin
 )
 install(TARGETS list_order
+        ARCHIVE DESTINATION lib
+        LIBRARY DESTINATION lib
+        RUNTIME DESTINATION bin
+)
+install(TARGETS list_delete
+        ARCHIVE DESTINATION lib
+        LIBRARY DESTINATION lib
+        RUNTIME DESTINATION bin
+)
+install(TARGETS list_search
         ARCHIVE DESTINATION lib
         LIBRARY DESTINATION lib
         RUNTIME DESTINATION bin
